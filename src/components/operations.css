@@ -1,0 +1,33 @@
+.services{display:grid;grid-template-columns:178px minmax(0,1fr);gap:22px;align-items:start}
+.services-menu{display:grid;gap:3px;background:white;padding:8px;border-radius:14px;border:1px solid #dce5f0}
+.portal .services-menu button{justify-content:flex-start;gap:10px;padding:10px 12px;background:transparent}
+.portal .services-menu button:hover{background:#e9f2ff}
+.portal .services-menu button[aria-pressed=true]{background:#113760;color:white}
+.services-menu button[aria-pressed=true] svg{color:#ffca66}
+.services-menu button:nth-child(5),.services-menu button:nth-child(7),.services-menu button:nth-child(10){margin-top:9px}
+.services-menu select,.service-panel .directory-table small.mobile-caption{display:none}
+.service-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.portal .service-title h3{font-size:23px;letter-spacing:-.5px}
+.service-panel .admin-tools{margin-top:18px}
+.service-panel .directory-actions{flex-wrap:wrap}
+.service-panel .directory-table td,.service-panel .directory-table th{min-width:75px;padding:12px 10px;font-size:13px}
+.service-panel .directory-table td:first-child{min-width:120px}
+.services .service-state{display:inline-block;font-size:12px;font-weight:600;color:#056454;background:#e1f6ef;padding:4px 8px;border-radius:7px;overflow-wrap:normal}
+.services [data-state=Overdue]{background:#ffeced;color:#9d2632}
+.services [data-state=Archived],.services [data-state=Returned],.services [data-state="Unconnected device"]{background:#ebeff5;color:#4e637e}
+.services [data-state=Simulation]{background:#fff2d2;color:#85530b}
+@media(max-width:900px){
+  .services{grid-template-columns:minmax(0,1fr);gap:12px}
+  .portal .services-menu button{display:none}
+  .services-menu{padding:0}
+  .services-menu select{display:block;width:100%;font-size:15px;font-weight:600}
+}
+@media(max-width:840px){
+  .service-panel .directory-table td{padding:3px;min-width:0;max-width:none}
+  .service-panel .directory-table td:first-child{grid-column:1/-1}
+  .service-panel .directory-table small.mobile-caption{display:block}
+  .service-panel .directory-table td:last-child{grid-column:1/-1}
+  .service-panel .admin-tools input{flex-basis:100%}
+  .service-panel .directory-table td b{font-size:15px}
+  .service-panel .directory-table .directory-actions button{min-height:40px}
+}
