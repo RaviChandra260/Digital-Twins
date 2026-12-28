@@ -2,6 +2,25 @@
 
 This project upgrades the React, Vite and Three.js app from `pbr-vits-3d-campus-digital-twin (2).zip`. The supplied campus model, room models, scene tools and monitoring dashboard remain in the project.
 
+## Project tour
+
+### Campus overview
+Explore the 3D campus model and scene controls.
+
+![3D campus overview](screenshots/campus-overview.png)
+
+### Campus monitoring
+A view of the simulated campus telemetry.
+
+![Campus monitoring dashboard](screenshots/campus-monitoring.png)
+
+### Solar & microgrid
+Illustrative solar generation and campus load.
+
+![Solar generation and campus load graph](screenshots/solar-microgrid.png)
+
+---
+
 ## Start from this repository
 
 Use Node.js 24 and a WebGL 2 browser. Run the following commands from the repository root.
