@@ -1,0 +1,51 @@
+.teaching{--ink:#102f53;--bright:#1859b4}
+.class-banner,.class-tools,.sheet-top,.sheet-save,.portal .class-item>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.class-banner{padding:20px 24px;background:linear-gradient(113deg,#0b2c52,#194c81);border-radius:15px;color:white}
+.class-banner small{display:flex;gap:8px;color:#ffda91;align-items:center;font-weight:600}
+.class-banner span{color:#d3e4fa;font-size:13px}
+.portal .class-banner h3{font-size:24px;letter-spacing:-.4px;line-height:1.2;margin:6px 0;overflow-wrap:anywhere}
+.portal .class-banner label{margin:0;max-width:300px;flex:0 1 280px;color:#d9e9ff}
+.class-banner select{width:100%;margin-top:6px;font-weight:600}
+.class-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 20px;padding-bottom:14px;border-bottom:1px solid #d2deed}
+.portal .class-tabs button{background:white;border:1px solid #dae4f0;flex:auto;padding:8px}
+.portal .class-tabs button[aria-pressed=true]{background:#153b68;color:white;border-color:#153b68}
+.class-tabs button[aria-pressed=true] svg{color:#ffcc72}
+.class-tools,.sheet-top{margin-bottom:13px}
+.portal .class-tools h3{font-size:21px;letter-spacing:-.4px}
+.teaching .admin-tools input{margin:0}
+.class-roster,.register-list,.portal .class-item{background:#fff;border:1px solid #dce5f0;border-radius:13px;overflow:hidden}
+.class-roster>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;padding:13px 17px;align-items:center;overflow-wrap:anywhere}
+.class-roster>div:first-child{background:#e6eef8;color:#425c7b;font-size:12px}
+.class-roster>div+div,.register-list label+label{border-top:1px solid #e5ebf4}
+.class-roster small,.register-list small{display:block;color:#526886;font-size:12px}
+.class-roster section>small:first-child{display:none}
+.class-score span{color:#526886;margin-left:6px;font-size:12px}
+.class-score progress{display:block;width:95%;height:6px;margin-top:5px;accent-color:#0a8371}
+.class-roster section:last-child progress{accent-color:#1e60c3}
+.portal .class-item{padding:16px 20px}
+.class-item h4{font-weight:700;font-size:17px;margin-top:5px}
+.class-item .class-body{white-space:pre-wrap}
+.portal .class-item>div:last-child:not(:empty){margin-top:12px}
+.portal .class-item strong{color:#086655;font-size:13px}
+.class-edit textarea{display:block;width:100%;margin-top:5px;padding:10px;color:var(--ink);border-radius:9px;border:1px solid #b9cce2;font-size:15px;resize:vertical}
+.portal .register-list label{display:flex;align-items:center;justify-content:space-between;margin:0;padding:9px 15px;font-size:14px;gap:12px;overflow-wrap:anywhere}
+.portal .register-list input,.portal .register-list select{margin:0;width:130px;flex:none;padding:7px 10px;min-height:36px}
+.sheet-save{margin-top:12px;padding:10px;background:#e3eefb;border-radius:12px;font-size:13px}
+.sheet-top strong{font-size:18px;overflow-wrap:anywhere}
+@media(max-width:740px){
+  .class-banner{display:block;padding:15px}
+  .portal .class-banner label{display:block;margin-top:10px;max-width:none}
+  .portal .class-banner h3{font-size:19px}
+  .class-tabs{gap:4px;margin:10px 0}
+  .portal .class-tabs button{font-size:12px;padding:6px 7px}
+  .class-tabs svg{display:none}
+  .class-roster>div{grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+  .class-roster>div>span{grid-column:1/-1}
+  .class-roster>div:first-child{display:none}
+  .class-roster section>small:first-child{display:block}
+  .portal .class-tools h3,.sheet-top strong{font-size:16px}
+  .portal .class-tools button{padding:7px;font-size:12px}
+  .portal .register-list select,.portal .register-list input{width:110px}
+  .class-tools,.sheet-top,.sheet-save{flex-wrap:wrap}
+  .portal .class-item{padding:13px}
+}

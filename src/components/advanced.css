@@ -1,0 +1,53 @@
+.advanced5{margin:auto;width:min(840px,96vw);max-width:96vw;height:min(780px,92dvh);max-height:96dvh;color:#123155;background:#f5f8fd;border-radius:22px;box-shadow:0 24px 100px #0c244b44;overflow:hidden;font:14px/1.5 Inter,"Segoe UI",sans-serif}
+.advanced5[open]{display:flex;flex-direction:column;animation:reveal .2s ease-out}
+.advanced5::backdrop{background:#071c3bc2}
+.advanced5 header,.advanced5 footer,.advanced5 .line5,.advanced5 .flex5,.ask-campus form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.advanced5 header{padding:15px 22px;background:#102f57;color:#fff}
+.advanced5 header b{font-size:17px;color:#ffda83}
+.advanced5 header span{margin-left:16px}
+.advanced5 button,.advanced5 a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;min-height:36px;border-radius:10px;background:white;color:#225297;border:1px solid #d5e0ef;font-size:13px;font-weight:600;cursor:pointer}
+.advanced5 header button,.advanced5 footer button{background:transparent;border:none;color:inherit;padding:6px}
+.advanced5 nav{padding:10px 18px;display:flex;gap:5px;background:white;border-bottom:1px solid #e0e7f1;overflow-x:auto;flex:none}
+.advanced5 nav button{flex:none;border-color:transparent;color:#526783}
+.advanced5 button:hover,.advanced5 a:hover,.advanced5 button[aria-pressed=true]{color:#114aaa;background:#eaf2ff;border-color:#c3d7f7}
+.advanced5 .accent5{color:white;background:#1a55bc;border-color:#1a55bc}
+.advanced5 button:disabled{opacity:.6;cursor:default}
+.advanced5 .body5{padding:22px 26px;overflow:auto;flex:1;overscroll-behavior:contain}
+.advanced5 footer{padding:8px 22px;border-top:1px solid #dee7f2;background:white;font-size:12px;color:#506784;text-transform:capitalize}
+.advanced5 h2{font-size:22px;font-weight:700;letter-spacing:-.7px}
+.advanced5 h3{font-size:16px;margin:5px 0;font-weight:650}
+.advanced5 p,.advanced5 small{color:#516784;line-height:1.5;margin:6px 0}
+.advanced5 .flex5{justify-content:flex-start;margin:12px 0;gap:7px}
+.advanced5 .line5{margin:10px 0}
+.advanced5 article,.advanced5 .none5,.advanced5 details{border:1px solid #dce6f1;border-radius:15px;background:white;margin:12px 0;padding:15px 18px;overflow-wrap:anywhere}
+.advanced5 .new5{border-left:4px solid #2464d6}
+.advanced5 .none5,.advanced5 .adv-intro,.quiet5{text-align:center;padding:30px 12px}
+.adv-intro svg,.none5 svg{margin:0 auto 10px;color:#245cc0}
+.advanced5 .adv-intro h2{font-size:28px}
+.advanced5 input:not([type=checkbox]),.advanced5 select{font-size:13px;padding:9px 10px;border-radius:9px;border:1px solid #d2dfed;background:white;color:#132f56;min-width:0;max-width:100%}
+.advanced5 label{display:flex;gap:6px;align-items:center;max-width:100%;font-size:13px;color:#516784;flex-wrap:wrap}
+.advanced5 label select{max-width:min(260px,100%)}
+.advanced5 form input{flex:1}
+.advanced5 .ask-campus form{padding:8px;background:white;border:1px solid #bdd3f3;border-radius:16px;box-shadow:0 5px 18px #1841790b}
+.advanced5 .ask-campus input{border:none;font-size:15px}
+.ask-campus .flex5{justify-content:center}
+.advanced5 .answer5{margin:7px 0;font-size:16px;white-space:pre-line}
+.advanced5 .numbers5{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.advanced5 .numbers5>*{display:flex;flex-direction:column;align-items:start;gap:0;background:white;border-radius:12px;padding:9px 13px;border:1px solid #dce6f1;min-width:0;overflow-wrap:anywhere;text-align:left}
+.advanced5 .numbers5 strong{font-size:20px}
+.advanced5 .numbers5 small{margin:0}
+.advanced5 .bars5{height:120px;display:flex;align-items:end;gap:2px;border-bottom:1px solid #a6bcdc;background:repeating-linear-gradient(#e9eff7 0 1px,transparent 1px 30px)}
+.bars5>div{background:linear-gradient(#4f8cff,#224eb3);border-radius:4px 4px 0 0;flex:1;animation:grow-campus .3s}
+.advanced5 summary{cursor:pointer;color:#134595}
+.advanced5 [role=alert]{color:#ae2920}
+@media(max-width:650px){
+ .advanced5 .body5{padding:12px}
+ .advanced5 .numbers5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .advanced5 header,.advanced5 footer{padding:7px 12px}
+ .advanced5 nav{padding:6px;flex-wrap:wrap}
+ .advanced5 nav button{font-size:12px;padding:6px;gap:4px}
+ .advanced5 .adv-intro{padding:12px}
+ .advanced5 .adv-intro h2{font-size:23px}
+ .advanced5 .ask-campus .flex5{gap:5px}
+ .advanced5 .ask-campus button{font-size:12px}
+}

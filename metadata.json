@@ -1,0 +1,6 @@
+{
+  "name": "PBR VITS 3D Campus Digital Twin",
+  "description": "Realistic 3D architectural digital twin and elevated isometric model of the PBR VITS college campus reconstructed from drone photogrammetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

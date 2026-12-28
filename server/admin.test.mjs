@@ -1,0 +1,116 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import express from 'express';
+import {createApi} from './api.mjs';
+
+import {stageMigration} from './phase1a.mjs';
+import {DatabaseSync} from 'node:sqlite';
+
+test('Phase 1A copy, admin authorization, CRUD, audit and rollback',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'pbr-test-'));
+  const app=express();
+  let db=createApi(dir);
+  app.use('/api',(req,res,next)=>db.api(req,res,next));
+  const server=await new Promise(resolve=>{
+    const listener=app.listen(0,'127.0.0.1',()=>resolve(listener));
+  });
+  t.after(()=>{server.close();db.close();rmSync(dir,{recursive:true,force:true});});
+  const base='http://127.0.0.1:'+server.address().port+'/api';
+  const client=()=>{
+    let cookie='';
+    return async(path,data,status=200)=>{
+      const res=await fetch(base+path,{method:data?'POST':'GET',body:JSON.stringify(data),
+        headers:{cookie,'Content-Type':'application/json',origin:base.slice(0,-4)}});
+      const json=res.headers.get('content-type')?.includes('text/csv')?await res.text():await res.json();
+      assert.equal(res.status,status,path+' '+JSON.stringify(json));
+      if(res.headers.has('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0];
+      return json;
+    };
+  };
+  const admin=client(),faculty=client(),student=client(),second=client();
+  const profile=name=>({name,email:name+'@example.test',password:'only temporary test data',role:'admin'});
+  const code=readFileSync(join(dir,'first-admin.txt'),'utf8');
+  await admin('/setup',{...profile('admin'),code});
+  await admin('/admin/summary',undefined,503);
+  await faculty('/register',profile('teacher'));
+  const teacher=(await faculty('/me')).user.id;
+  await admin('/accounts/'+teacher,{role:'faculty',enabled:true});
+  await faculty('/login',profile('teacher'));
+  await student('/register',profile('student'));
+  const sid=(await student('/me')).user.id;
+  const slot={title:'Reading',location:'Library',starts:Date.now()+3600000,ends:Date.now()+7200000,capacity:3};
+  await admin('/sessions',slot,201);
+  await student('/sessions/1/reserve',{});
+  const dest=join(dir,'candidate');
+  db.close();
+  await stageMigration(dir,dest);
+  await assert.rejects(()=>stageMigration(dir,dest),/EEXIST/);
+  db=createApi(dest);
+  const read=path=>admin('/admin/'+path);
+  const post=(path,data,status=200)=>admin('/admin/'+path,data,status);
+  await second('/admin/summary',undefined,401);
+  for(const client of [faculty,student]){
+    await client('/admin/students?export=csv',undefined,403);
+    await client('/admin/departments',{action:'create'},403);
+    await client('/admin/audit',undefined,403);
+  }
+  assert.equal((await student('/sessions'))[0].mine,1);
+  const dept={action:'create',name:'Computing',code:'CSE'};
+  await post('departments',dept,201);
+  await post('departments',dept,409);
+  await post('departments/1',{...dept,name:'Computer Science',action:'edit',version:1});
+  const person={action:'create',name:'Example Student',code:'S01',detail:'Year 1',department_id:1,account_id:sid,verified:true};
+  await post('students',{...person,verified:false},400);
+  await post('students',{...person,account_id:teacher},409);
+  await post('students',{...person,email:'broken'},400);
+  await post('students',{...person,department_id:999},409);
+  await post('students',person,201);
+  await post('students',{...person,code:'S02'},409);
+  await post('faculty',{...person,account_id:teacher,detail:'Professor',code:'F01'},201);
+  await post('faculty/2',{...person,account_id:teacher,detail:'Lecturer',code:'F02',action:'edit',version:1});
+  await post('students/2',{action:'archive',version:2},404);
+  await post('departments/1',{action:'archive',version:2},409);
+  await post('students/1',{...person,name:'=formula',action:'edit',version:1});
+  await post('students/1',{...person,action:'edit',version:1},409);
+  for(let n=2;n<=12;n++)await post('students',{...person,code:'S'+n,account_id:null},201);
+  assert.equal((await read('students?page=2')).rows.length,2);
+  assert.equal((await read('students?q=S01&department=1')).total,1);
+  assert.equal((await read('summary')).faculty,1);
+  assert.match(await read('students?export=csv'),/'=formula/);
+  await post('students/1',{action:'archive',version:2});
+  await post('students/1',{action:'delete',version:3},409);
+  await post('students/1',{action:'restore',version:3});
+  await admin('/accounts/'+sid,{role:'faculty',enabled:true});
+  assert.equal((await read('students?q=S01')).rows[0].account_id,null);
+  await post('students/1',{action:'archive',version:5});
+  await post('students/1',{action:'delete',version:6});
+  await post('faculty/2',{action:'archive',version:2});
+  await post('faculty/2',{action:'restore',version:3});
+  await post('faculty/2',{...person,action:'edit',version:4,account_id:null,code:'F02'});
+  await post('faculty/2',{action:'archive',version:5});
+  await post('faculty/2',{action:'delete',version:6});
+  assert.equal((await read('faculty')).total,0);
+  assert.equal((await read('links?kind=faculty&q=teacher'))[0].id,teacher);
+  await post('departments',{...dept,name:'Sciences',code:'SCI'},201);
+  for(const [version,action] of ['archive','restore','archive','delete'].entries())
+    await post('departments/2',{action,version:version+1});
+  await admin('/sessions/1/cancel',{});
+  assert.equal((await read('audit?resource=library_sessions')).total,1);
+  assert.equal((await read('audit?q=unlink')).total,1);
+  const events=await read('audit?export=csv');
+  assert.doesNotMatch(events,/example.test|temporary test data|=formula/);
+  const raw=new DatabaseSync(join(dest,'campus.sqlite'));
+  assert.throws(()=>raw.exec('DELETE FROM admin_events'),/cannot be deleted/);
+  raw.exec("CREATE TRIGGER fail_event BEFORE INSERT ON admin_events BEGIN SELECT RAISE(ABORT,'test'); END;");
+  await post('departments',{...dept,name:'Civil',code:'CIV'},500);
+  assert.equal((await read('departments?q=CIV')).total,0);
+  raw.close();
+  db.close();
+  db=createApi(dir);
+  await admin('/admin/summary',undefined,503);
+  assert.equal((await student('/sessions'))[0].mine,1);
+  assert.equal((await student('/me')).user.role,'student');
+});
